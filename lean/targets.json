@@ -24,6 +24,30 @@
           "value": "Petrov–Scott 的矩阵元素由组合值统计量在非交叉划分上的纤维大小构成，其问题 8.23 正是询问这些重数。该公式给出封闭表达式，是后续支撑集与正性结果的计数基础。\n\n证明先把非交叉划分双射到 Motzkin 型路径，再双射到半长等于基础集大小的 Dyck 路径，并通过轮廓双射化为有根有序树。在此对应下组合值统计量成为树的层剖面，对每一层顶点的孩子数作弱组合计数即得二项式因子。"
         }
       },
+      "review": {
+        "boundary_cases": "m=1 (kappa=(n)): empty product, N((n))=1 (only the all-singletons partition has all H_i=0). n=0 is excluded (the source works with partitions of {1,...,n}, n positive).",
+        "correspondence": {
+          "conclusion": "$N(\\kappa)=\\prod_{i=1}^{m-1}\\binom{\\kappa_i+\\kappa_{i+1}-1}{\\kappa_{i+1}}$ (empty product 1 when m=1), and in particular $N(\\kappa)>0$.",
+          "correspondence": "MD.IsNoncrossing is the standard four-point condition, MD.IsArc joins successive block elements, MD.H counts arcs with a < i ≤ b, and MD.rank counts active arcs whose left endpoint is ≤ a, so it is the 1-based rank among active left endpoints. Together these give exactly the source's ℓ_j, g_j and p = max H_i. MD.z builds (ℓ_0, g_1, ℓ_1−g_1, …, g_p, ℓ_p−g_p) and drops the last entry exactly when it is 0, as in (1). The ℕ subtraction is exact because a vertex with a predecessor has that predecessor at rank H_i, so g_j ≤ ℓ_j. MD.prodFormula zips κ with κ.tail and gives ∏ binom(κ_i+κ_{i+1}−1, κ_{i+1}), with the empty product 1. Since κ_i ≥ 1, the term κ_i+κ_{i+1}−1 is never truncated. The statement quantifies over all Composition n with n ≥ 1 and asserts both the formula and positivity, which is exactly Theorem 1.",
+          "definitions": "NC(n): noncrossing set partitions of {1,...,n} (no a<b<c<d with a,c in one block and b,d in another). Arcs join successive elements of each block; an arc (a,b) is active before vertex i when a<i<=b; H_i = number of active arcs before i. $\\ell_j=\\#\\{i: H_i=j\\}$; $g_j$ = number of vertices i that have a predecessor (an arc (a,i)) whose left endpoint a has rank j among the left endpoints of the arcs active before i (ranks start at one, increasing order). With $p=\\max_i H_i$, $z(\\pi)=(\\ell_0,g_1,\\ell_1-g_1,\\ldots,g_p,\\ell_p-g_p)$ with the last coordinate deleted exactly when it is zero (Petrov–Scott Def. 8.16 as rewritten in (1)). $N(\\kappa)=\\#\\{\\pi\\in NC(n): z(\\pi)=\\kappa\\}$. Comp(n): positive compositions $\\kappa=(\\kappa_1,\\ldots,\\kappa_m)$ of n.",
+          "hypotheses": "None beyond kappa being a positive composition of n.",
+          "reviewer": "site-review-fut9vb7LdFloLORYhnF6HxFfdPwGtSwRcd0hJyf5Fo4",
+          "scope": "Original curated target direct-5ad7243b1447fb6075919979 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For a noncrossing partition $\\pi$ of $\\{1,\\dots,n\\}$, join successive elements of each block by arcs; an arc $(a,b)$ is active before vertex $i$ if $a<i\\le b$. Let $H_i$ be the number of active arcs before $i$, $\\ell_j=\\#\\{i:H_i=j\\}$, and let $g_j$ be the number of vertices $i$ having a predecessor $a$ (arc $(a,i)$) whose left endpoint has rank $j$ among the left endpoints of the arcs active before $i$ (ranks start at 1, in increasing order). With $p=\\max_i H_i$, put $z(\\pi)=(\\ell_0,g_1,\\ell_1-g_1,\\dots,g_p,\\ell_p-g_p)$, deleting the last coordinate exactly when it is $0$. Let $N(\\kappa)=\\#\\{\\pi: z(\\pi)=\\kappa\\}$. Then for every $n\\ge1$ and every composition $\\kappa=(\\kappa_1,\\dots,\\kappa_m)$ of $n$, $N(\\kappa)=\\prod_{i=1}^{m-1}\\binom{\\kappa_i+\\kappa_{i+1}-1}{\\kappa_{i+1}}$ (empty product $=1$); in particular $N(\\kappa)>0$."
+        },
+        "dependencies": "Bijection NC(n) -> Motzkin-type paths -> Dyck paths of semilength n (steps UU, DD, DU, UD), contour bijection to rooted ordered trees, and counting weak compositions of children over vertices at each depth. Classical: Flajolet (1980) Prop. 3B / Prop. 10(i).",
+        "domains": "n a natural number (n>=1); kappa a positive composition of n with m parts; pi ranges over set partitions of {1,...,n}.",
+        "evidence": {
+          "audit_sha256": "60194e1aff015d5b4485b8cadcee88421be834d95246c4d69da736eddc285f53",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bcc00e2d16172c1c2a5b9908c1ea0a6e1bd8291ceb74353396b1aef5f6a3a8b7"
+        },
+        "nonvacuity": "Every n>=1 has compositions; e.g. kappa=(1,1,1,1,1) gives multiplicity one, matching the (221,122) entry of Figure 8 as stated in the source.",
+        "preparer": "site-publication-88de177aedd5c9cb00eae531c05ffb2c7d52414f",
+        "reviewer": "site-review-fut9vb7LdFloLORYhnF6HxFfdPwGtSwRcd0hJyf5Fo4",
+        "source_sha256": "d784ba268bc65bbd008bbbe8117ee9e12630c66c11295a2d77b0bebddbca0572",
+        "target_digest": "bba831a36dd27018c15cdd8e11c96eb5ecdcb6c51cd3080b9b516029612a2d31"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "88de177aedd5c9cb00eae531c05ffb2c7d52414f",
         "sha256": "d784ba268bc65bbd008bbbe8117ee9e12630c66c11295a2d77b0bebddbca0572"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bba831a36dd27018c15cdd8e11c96eb5ecdcb6c51cd3080b9b516029612a2d31"
     }
   }
